@@ -1,0 +1,6 @@
+streamlit
+litellm
+numpy
+pandas
+rank-bm25
+openai
