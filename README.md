@@ -11,3 +11,7 @@ MSAIB Administrators receive a lot of questions from current and potential stude
 
 ## Solution
 Create a RAG system to answer student inquiries
+
+## Prototype Design
+
+https://docs.google.com/drawings/d/1H0WiohIChn9h7aH0NuYgnYxfJztJKV61gGTBK7F_aak/edit?usp=sharing
