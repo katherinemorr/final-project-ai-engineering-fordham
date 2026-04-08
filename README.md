@@ -15,3 +15,11 @@ Create a RAG system to answer student inquiries
 ## Prototype Design
 
 https://docs.google.com/drawings/d/1H0WiohIChn9h7aH0NuYgnYxfJztJKV61gGTBK7F_aak/edit?usp=sharing
+
+### Sample Questions
+What class should I take if I am interested in databases?
+What course should I take if I am interested in RAG?
+How do I apply to the MSAIB program?
+How much does the MSAIB program cost?
+How many credits is AIGB 729C?
+
