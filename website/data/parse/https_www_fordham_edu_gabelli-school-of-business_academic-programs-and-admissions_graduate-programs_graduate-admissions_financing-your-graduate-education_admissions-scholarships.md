@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/admissions-scholarships/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/admissions-scholarships/
 
 # Admissions Scholarships
 
@@ -43,7 +43,7 @@ We consider diversity to be one of the Gabelli School’s greatest attributes. T
 
 **Please be sure to respond to the ROMBA Fellowship essay prompt as your optional essay.****Deadlines**
 
-To be considered for the Reaching Out MBA Fellowship, candidates should submit a completed application by the**regular spring deadline or the Round 2 fall admissions deadline**(typically in mid-March) to ensure full consideration. Please note there are a limited number of students who will be awarded this fellowship and completing the optional essay does not guarantee awarding of the Fellowship.**For more details about the Reaching out MBA (ROMBA) Fellowship, please contact Nikki de Castro, senior assistant director of admissions at**[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#97fbf3f2f4f6e4e3e5f8a6d7f1f8e5f3fff6fab9f2f3e2) -
+To be considered for the Reaching Out MBA Fellowship, candidates should submit a completed application by the**regular spring deadline or the Round 2 fall admissions deadline**(typically in mid-March) to ensure full consideration. Please note there are a limited number of students who will be awarded this fellowship and completing the optional essay does not guarantee awarding of the Fellowship.**For more details about the Reaching out MBA (ROMBA) Fellowship, please contact Nikki de Castro, senior assistant director of admissions at**[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#b8d4dcdddbd9cbcccad789f8ded7cadcd0d9d596dddccd) -
 **Available to M.S. in Accounting and M.S. in Taxation applicants only.**Together, Fordham University and the Deloitte Foundation are dedicated to supporting students with a record of commitment to diversity, equity and inclusion by providing a limited number of full scholarships for our
 
 and[M.S. in Accounting](https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/academic-programs/ms-programs/accounting/).[M.S. in Taxation](https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/academic-programs/ms-programs/taxation/)You must first apply to either of these degree programs in order to be considered for this amazing opportunity!
