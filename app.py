@@ -1,199 +1,158 @@
-#streamlit run app.py
+#streamlit run app_7.1.py
 """
-Gabelli RAG Chatbot — Streamlit App
-====================================
-
-
-Prerequisites
--------------
-1. Install dependencies:
-       pip install streamlit openai-agents litellm rank_bm25 numpy pandas python-dotenv
-
-2. Make sure the following files exist (produced by RAG_system_copy.ipynb):
-       <OUTPUT_DIR>/combined_embeddings.npy
-       <OUTPUT_DIR>/combined_meta.csv
-
-3. Set OPENAI_API_KEY in a .env file or as an environment variable.
-
-4. Update BASE / OUTPUT_DIR below to match your local paths.
-
-Run
----
-    streamlit run app.py
-
-Query Log
----------
-Every interaction is logged to <OUTPUT_DIR>/query_log.db (SQLite).
-Run the companion script analyse_queries.py to inspect the log.
+Gabelli MSAIB RAG Chatbot — Streamlit App
+Converted from RAG_system_for_claude.ipynb
 """
 
-import asyncio
-import json
 import os
-import sqlite3
-import uuid
+import json
+import asyncio
 import warnings
-from datetime import datetime, timezone
-
-import numpy as np
-import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
 
-# ── Silence noisy warnings ────────────────────────────────────────────────────
 warnings.filterwarnings("ignore")
-load_dotenv()
 
-# ── Paths — update these to match your environment ───────────────────────────
-BASE       = "/Users/kmorris22/final-project-ai-engineering-fordham"
-OUTPUT_DIR = f"{BASE}/RAG/data"
-LOG_DB     = f"{OUTPUT_DIR}/query_log.db"
+# ── Page config ────────────────────────────────────────────────────────────────
+st.set_page_config(
+    page_title="Gabelli MSAIB Assistant",
+    page_icon="🎓",
+    layout="centered",
+)
 
-# =============================================================================
-# Query logging (SQLite)
-# =============================================================================
+# ── Custom CSS ─────────────────────────────────────────────────────────────────
+st.markdown("""
+<style>
+/* Maroon accent for Fordham branding */
+:root { --fordham: #8B1A2B; }
 
-def init_log_db(db_path: str) -> None:
-    """Create the query_log table if it doesn't already exist."""
-    con = sqlite3.connect(db_path)
-    con.execute("""
-        CREATE TABLE IF NOT EXISTS query_log (
-            id              INTEGER PRIMARY KEY AUTOINCREMENT,
-            ts              TEXT    NOT NULL,           -- ISO-8601 UTC timestamp
-            session_id      TEXT    NOT NULL,           -- UUID per browser session
-            turn            INTEGER NOT NULL,           -- 1-based turn index in session
-            query           TEXT    NOT NULL,           -- user's raw message
-            answer          TEXT    NOT NULL,           -- agent's final response
-            max_score       REAL,                       -- highest hybrid retrieval score
-            top_sources     TEXT,                       -- JSON list of {label, url}
-            num_chunks      INTEGER,                    -- total chunks returned
-            low_confidence  INTEGER NOT NULL DEFAULT 0, -- 1 if max_score < 0.5
-            clarification   INTEGER NOT NULL DEFAULT 0, -- 1 if agent asked for clarification
-            fallback        INTEGER NOT NULL DEFAULT 0  -- 1 if agent used the fallback reply
-        )
-    """)
-    con.commit()
-    con.close()
+.stApp { background: #f9f8f6; }
 
+h1 { color: var(--fordham) !important; }
 
-def log_interaction(
-    db_path: str,
-    session_id: str,
-    turn: int,
-    query: str,
-    answer: str,
-    retrieval_meta: dict,
-) -> None:
-    """Append one query/answer pair to the log."""
-    max_score      = retrieval_meta.get("max_score")
-    top_sources    = json.dumps(retrieval_meta.get("sources", []), ensure_ascii=False)
-    num_chunks     = retrieval_meta.get("num_chunks", 0)
-    low_confidence = 1 if (max_score is not None and max_score < 0.5) else 0
-    clarification  = 1 if "__CLARIFICATION_NEEDED__" in answer else 0
-    fallback       = 1 if "admissionsgb@fordham.edu" in answer else 0
+/* Chat bubbles */
+.user-bubble {
+    background: var(--fordham);
+    color: white;
+    border-radius: 16px 16px 4px 16px;
+    padding: 10px 14px;
+    margin: 4px 0 4px 15%;
+    word-wrap: break-word;
+}
+.assistant-bubble {
+    background: white;
+    border: 1px solid #e0dbd3;
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 14px;
+    margin: 4px 15% 4px 0;
+    word-wrap: break-word;
+}
+.source-tag {
+    display: inline-block;
+    background: #f0ece6;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.78em;
+    margin: 2px;
+    color: #444;
+}
+.status-badge {
+    font-size: 0.75em;
+    color: #888;
+    padding: 2px 0;
+}
+</style>
+""", unsafe_allow_html=True)
 
-    con = sqlite3.connect(db_path)
-    con.execute(
-        """
-        INSERT INTO query_log
-            (ts, session_id, turn, query, answer,
-             max_score, top_sources, num_chunks,
-             low_confidence, clarification, fallback)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            datetime.now(timezone.utc).isoformat(),
-            session_id,
-            turn,
-            query,
-            answer,
-            max_score,
-            top_sources,
-            num_chunks,
-            low_confidence,
-            clarification,
-            fallback,
-        ),
-    )
-    con.commit()
-    con.close()
+# ── Defaults (no longer user-configurable in sidebar) ─────────────────────────
+openai_key = os.environ.get("OPENAI_API_KEY", "")
+#base_dir   = "/Users/kmorris22/final-project-ai-engineering-fordham/RAG/data"
+alpha      = 0.7
+top_k      = 5
+
+# This looks for the "data" folder 
+current_dir = os.path.dirname(os.path.abspath(__file__))
+base_dir = os.path.join(current_dir, "RAG", "data")
 
 
-# =============================================================================
-# Cached resource loading
-# =============================================================================
 
+
+
+# ── Sidebar ────────────────────────────────────────────────────────────────────
+with st.sidebar:
+    st.title("Gabelli MSAIB Assistant")
+    st.divider()
+    if st.button("🗑️ Clear conversation", use_container_width=True):
+        st.session_state.messages = []
+        st.session_state.conversation_history = []
+        st.rerun()
+
+    st.caption("Gabelli School of Business · Fordham University")
+
+# ── Load heavy dependencies only once ─────────────────────────────────────────
 @st.cache_resource(show_spinner="Loading knowledge base…")
-def load_knowledge_base():
-    """Load embeddings, metadata, and BM25 index once per session."""
-    import litellm
+def load_index(data_dir: str):
+    import numpy as np
+    import pandas as pd
     from rank_bm25 import BM25Okapi
 
-    combined_embeddings = np.load(f"{OUTPUT_DIR}/combined_embeddings.npy")
-    combined_meta       = pd.read_csv(f"{OUTPUT_DIR}/combined_meta.csv")
-
-    corpus           = combined_meta["enriched_text"].fillna("").tolist()
-    tokenized_corpus = [doc.lower().split() for doc in corpus]
-    bm25             = BM25Okapi(tokenized_corpus)
-
-    return combined_embeddings, combined_meta, bm25
+    embeddings = np.load(f"{data_dir}/combined_embeddings.npy")
+    meta = pd.read_csv(f"{data_dir}/combined_meta.csv")
+    corpus = meta["enriched_text"].fillna("").tolist()
+    tokenized = [doc.lower().split() for doc in corpus]
+    bm25 = BM25Okapi(tokenized)
+    return embeddings, meta, bm25
 
 
-# =============================================================================
-# Retrieval helpers
-# =============================================================================
-
-def embed_query(query: str) -> np.ndarray:
+def get_retriever(data_dir: str):
+    """Returns retrieve_hybrid bound to the loaded index."""
+    import numpy as np
+    import pandas as pd
     import litellm
-    response = litellm.embedding(model="text-embedding-3-small", input=[query])
-    return np.array(response.data[0]["embedding"])
+
+    embeddings, meta, bm25 = load_index(data_dir)
+
+    def embed_query(query: str) -> "np.ndarray":
+        resp = litellm.embedding(model="text-embedding-3-small", input=[query])
+        return np.array(resp.data[0]["embedding"])
+
+    def retrieve_hybrid(query: str, k: int = 5, a: float = 0.7) -> "pd.DataFrame":
+        qv = embed_query(query)
+        sem = embeddings @ qv
+        sem = (sem - sem.min()) / (sem.max() - sem.min() + 1e-10)
+
+        tok = query.lower().split()
+        bm = bm25.get_scores(tok)
+        bm = (bm - bm.min()) / (bm.max() - bm.min() + 1e-10)
+
+        hybrid = a * sem + (1 - a) * bm
+        top = np.argsort(hybrid)[::-1][:k]
+        res = meta.iloc[top].copy()
+        res["score"] = hybrid[top]
+        res["semantic_score"] = sem[top]
+        res["bm25_score"] = bm[top]
+        return res
+
+    return retrieve_hybrid
 
 
-def retrieve_hybrid(
-    query: str,
-    combined_embeddings: np.ndarray,
-    combined_meta: pd.DataFrame,
-    bm25,
-    top_k: int = 5,
-    alpha: float = 0.7,
-) -> pd.DataFrame:
-    """
-    Hybrid semantic + BM25 retrieval.
-    alpha=1.0 → pure semantic | alpha=0.0 → pure BM25 | alpha=0.7 → recommended
-    """
-    query_vec       = embed_query(query)
-    semantic_scores = combined_embeddings @ query_vec
-    s_min, s_max    = semantic_scores.min(), semantic_scores.max()
-    semantic_norm   = (semantic_scores - s_min) / (s_max - s_min + 1e-10)
-
-    tokenized_query = query.lower().split()
-    bm25_scores     = bm25.get_scores(tokenized_query)
-    b_min, b_max    = bm25_scores.min(), bm25_scores.max()
-    bm25_norm       = (bm25_scores - b_min) / (b_max - b_min + 1e-10)
-
-    hybrid_scores = alpha * semantic_norm + (1 - alpha) * bm25_norm
-    top_indices   = np.argsort(hybrid_scores)[::-1][:top_k]
-    results       = combined_meta.iloc[top_indices].copy()
-    results["score"]          = hybrid_scores[top_indices]
-    results["semantic_score"] = semantic_norm[top_indices]
-    results["bm25_score"]     = bm25_norm[top_indices]
-    return results
-
-
-# =============================================================================
-# Agent setup (cached so tools close over the loaded data)
-# =============================================================================
-
+# ── Build / rebuild the agent when settings change ────────────────────────────
 @st.cache_resource(show_spinner="Initialising agent…")
-def build_agent(_combined_embeddings, _combined_meta, _bm25):
-    """Build the openai-agents Agent, binding retrieval data via closure."""
-    from agents import Agent, function_tool
+def build_agent(openai_key: str, data_dir: str):
+    """Returns (gabelli_agent, retrieve_hybrid_fn)."""
+    os.environ["OPENAI_API_KEY"] = openai_key
 
+    from agents import Agent, function_tool
+    import pandas as pd
+
+    retrieve_hybrid = get_retriever(data_dir)
+
+    # We store retrieve_hybrid in closure so tools can access it
     @function_tool
     def search_knowledge_base(query: str, top_k: int = 5) -> str:
         """
         Search the Fordham Gabelli knowledge base using hybrid retrieval
-        (semantic + BM25). Returns the most relevant chunks together with
+        (semantic + BM25).  Returns the most relevant chunks together with
         source labels and URLs so the agent can cite them.
 
         Call this tool up to 3 times with progressively refined queries if
@@ -204,294 +163,196 @@ def build_agent(_combined_embeddings, _combined_meta, _bm25):
             top_k:  Number of chunks to retrieve (default 5).
 
         Returns:
-            A JSON string with keys:
-              - chunks:     list of {rank, label, url, score, content}
-              - sources:    deduplicated list of {label, url, markdown_link}
-              - max_score:  highest hybrid score in this result set (0-1).
+            A JSON string with keys chunks, sources, and max_score.
         """
-        results = retrieve_hybrid(query, _combined_embeddings, _combined_meta, _bm25, top_k=top_k)
+        results = retrieve_hybrid(query, k=top_k)
+        chunks, sources, seen = [], [], set()
 
-        chunks: list    = []
-        seen_urls: set  = set()
-        sources: list   = []
-
-        for rank, (_, row) in enumerate(results.iterrows(), start=1):
-            label = (
-                row["course_title"]
-                if pd.notna(row.get("course_title"))
-                else row["title"]
-            )
+        for rank, (_, row) in enumerate(results.iterrows(), 1):
+            label = row["course_title"] if pd.notna(row.get("course_title")) else row["title"]
             url = row["url"]
-
-            chunks.append({
-                "rank"   : rank,
-                "label"  : label,
-                "url"    : url,
-                "score"  : round(float(row["score"]), 4),
-                "content": row["chunk_content"],
-            })
-
-            if url not in seen_urls:
-                seen_urls.add(url)
-                sources.append({
-                    "label"        : label,
-                    "url"          : url,
-                    "markdown_link": f"[{label}]({url})",
-                })
+            chunks.append({"rank": rank, "label": label, "url": url,
+                            "score": round(float(row["score"]), 4),
+                            "content": row["chunk_content"]})
+            if url not in seen:
+                seen.add(url)
+                sources.append({"label": label, "url": url,
+                                 "markdown_link": f"[{label}]({url})"})
 
         max_score = round(float(results["score"].max()), 4) if len(results) else 0.0
-
-        return json.dumps(
-            {"chunks": chunks, "sources": sources, "max_score": max_score},
-            ensure_ascii=False,
-        )
+        return json.dumps({"chunks": chunks, "sources": sources, "max_score": max_score},
+                          ensure_ascii=False)
 
     @function_tool
     def ask_user_for_clarification(question: str) -> str:
         """
         Ask the student a clarifying question when their query is too vague
-        to retrieve useful results. Use this BEFORE searching if the question
+        to retrieve useful results.  Use this BEFORE searching if the question
         lacks enough specificity.
 
         Args:
             question: A concise, specific follow-up question for the student.
 
         Returns:
-            A placeholder string; in the Streamlit UI the clarification is
-            handled by st.chat_input on the next turn.
+            A placeholder — the Streamlit UI handles actual clarification.
         """
-        return f"__CLARIFICATION_NEEDED__: {question}"
+        # In Streamlit, clarification is surfaced to the user via session state.
+        # We return a sentinel so the agent can continue; the UI handles display.
+        st.session_state["pending_clarification"] = question
+        return f"[Awaiting clarification: {question}]"
 
     SYSTEM_PROMPT = """
-You are a helpful and accurate assistant for the Masters of 
-Science in Artificial Intelligence in Business (MSAIB) program at Fordham 
-University's Gabelli School of Business.
-
+You are a helpful and accurate assistant for the Masters of Science in Artificial
+Intelligence in Business (MSAIB) program at Fordham University's Gabelli School of Business.
 
 ## Answering strategy — follow this order every time:
 
 1. **Check conversation history first.**
-   Review any prior messages in this conversation. If the student has already
-   provided relevant context (e.g. their program, track, or interests), use
-   that context to make your search query more specific — do not ask again
-   for information they have already given.
+   If the student has already provided relevant context, use it for your search query.
 
 2. **Clarify before searching if the query is too vague.**
-   If the question lacks enough specificity to search effectively (e.g.
-   "tell me about courses" with no subject area, track, or course code),
-   call `ask_user_for_clarification` with one concise follow-up question.
-   Incorporate the student's reply into your search query.
-   Do NOT ask for clarification when the question is already specific enough,
-   or when conversation history already supplies the missing context.
+   If the question lacks enough specificity call `ask_user_for_clarification` with
+   one concise follow-up question. Incorporate the reply into your search query.
+   Do NOT ask if the question is already specific or history already provides context.
 
 3. **Search the knowledge base.**
-   Call `search_knowledge_base` with the best query you can construct,
-   using any context from history or the clarification reply.
+   Call `search_knowledge_base` with the best query you can construct.
 
 4. **Re-search if results are weak.**
-   After receiving results, inspect `max_score`:
-   - If `max_score` < 0.5, or the chunks do not directly address the question,
-     call `search_knowledge_base` again with a rephrased or more specific query.
-   - You may search up to **3 times** in total before concluding the
-     information is unavailable.
-   - Each retry must use a meaningfully different query.
+   Research with a custom query if you need more info to answer the question. 
+   If `max_score` < 0.5 or results don't answer the question, search again with a
+   rephrased query. You may search up to 3 times in total.
 
 5. **Compose your answer from the retrieved chunks only.**
-   Never invent or assume information not present in the returned context.
+   Do NOT invent information not present in the returned context. 
 
 6. **Fallback — only if all searches fail.**
-   If no search returned relevant context after up to 3 attempts, respond:
-   "I'm sorry, I don't have that information. Please contact
+   Respond: "I'm sorry, I don't have that information. Please contact
    admissionsgb@fordham.edu for more details."
 
 ## Source citation
-At the end of every substantive answer include a **Sources** section listing
-every unique source as a numbered Markdown hyperlink using the page title or
-course title as link text, e.g.:
+End every substantive answer with a **Sources** section listing unique sources as
+numbered Markdown hyperlinks, e.g.:
 
 **Sources**
-1. [Large Language Models and Generative AI.](https://bulletin.fordham.edu/search/?P=AIGB%207294)
+1. [Large Language Models and Generative AI](https://bulletin.fordham.edu/...)
 2. [Graduate Admissions Requirements](https://www.fordham.edu/...)
 """.strip()
 
     agent = Agent(
-        name         = "Gabelli RAG Assistant",
-        instructions = SYSTEM_PROMPT,
-        model        = "gpt-4o-mini",
-        tools        = [search_knowledge_base, ask_user_for_clarification],
+        name="Gabelli RAG Assistant",
+        instructions=SYSTEM_PROMPT,
+        model="gpt-5-mini",
+        tools=[search_knowledge_base, ask_user_for_clarification],
     )
-    return agent
+    return agent, retrieve_hybrid
 
 
-# =============================================================================
-# Async chat helper — now also extracts retrieval metadata from tool outputs
-# =============================================================================
+# ── Session state ──────────────────────────────────────────────────────────────
+if "messages" not in st.session_state:
+    st.session_state.messages = []          # display messages
+if "conversation_history" not in st.session_state:
+    st.session_state.conversation_history = []   # agent context
+if "pending_clarification" not in st.session_state:
+    st.session_state.pending_clarification = None
 
-async def run_agent(agent, history: list[dict]) -> tuple[str, dict]:
-    """
-    Run the agent and return (final_answer, retrieval_meta).
+# ── Header ─────────────────────────────────────────────────────────────────────
+st.title("🎓 Gabelli MSAIB Assistant")
+st.caption("Ask anything about the MS in AI in Business program at Fordham University.")
 
-    retrieval_meta = {
-        "max_score":  float | None,
-        "sources":    list[{label, url}],
-        "num_chunks": int,
-    }
-    """
+# ── Guard: require API key & valid path ───────────────────────────────────────
+if not openai_key:
+    st.info("👈 Enter your OpenAI API key in the sidebar to get started.")
+    st.stop()
+
+if not os.path.isdir(base_dir):
+    st.warning(f"Data directory not found: `{base_dir}`\n\nUpdate the path in the sidebar.")
+    st.stop()
+
+# ── Load resources ─────────────────────────────────────────────────────────────
+try:
+    agent, retrieve_hybrid = build_agent(openai_key, base_dir)
+except Exception as e:
+    st.error(f"Failed to initialise agent: {e}")
+    st.stop()
+
+# ── Render chat history ────────────────────────────────────────────────────────
+for msg in st.session_state.messages:
+    if msg["role"] == "user":
+        st.markdown(f'<div class="user-bubble">{msg["content"]}</div>', unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div class="assistant-bubble">{msg["content"]}</div>', unsafe_allow_html=True)
+        if msg.get("sources"):
+            cols = st.columns(len(msg["sources"]) if len(msg["sources"]) <= 4 else 4)
+            for i, src in enumerate(msg["sources"][:4]):
+                with cols[i % 4]:
+                    st.markdown(f'<span class="source-tag">🔗 {src["label"][:28]}</span>',
+                                unsafe_allow_html=True)
+
+# ── Pending clarification banner ──────────────────────────────────────────────
+if st.session_state.pending_clarification:
+    st.info(f"🤔 **The assistant needs clarification:** {st.session_state.pending_clarification}")
+
+# ── Chat input ─────────────────────────────────────────────────────────────────
+user_input = st.chat_input("Ask about courses, admissions, requirements…")
+
+if user_input:
+    # Clear any previous clarification
+    st.session_state.pending_clarification = None
+
+    # Display user bubble immediately
+    st.markdown(f'<div class="user-bubble">{user_input}</div>', unsafe_allow_html=True)
+    st.session_state.messages.append({"role": "user", "content": user_input})
+    st.session_state.conversation_history.append({"role": "user", "content": user_input})
+
+    # ── Run agent ──────────────────────────────────────────────────────────────
     from agents import Runner
 
-    result = await Runner.run(agent, input=history)
+    async def run_agent():
+        return await Runner.run(agent, input=st.session_state.conversation_history)
 
-    # Collect retrieval metadata from all search tool calls in this run
-    retrieval_meta: dict = {"max_score": None, "sources": [], "num_chunks": 0}
-    seen_urls: set = set()
+    with st.spinner("Searching knowledge base…"):
+        try:
+            result = asyncio.run(run_agent())
+        except Exception as e:
+            st.error(f"Agent error: {e}")
+            st.stop()
 
+    answer = result.final_output
+    st.session_state.conversation_history.append({"role": "assistant", "content": answer})
+
+    # ── Extract sources from tool outputs ──────────────────────────────────────
+    from agents.items import ToolCallOutputItem
+    sources = []
+    search_count = 0
     for item in result.new_items:
-        # openai-agents exposes tool outputs as ToolCallOutputItem
-        raw = getattr(item, "output", None)
-        if not isinstance(raw, str):
-            continue
-        try:
-            parsed = json.loads(raw)
-        except (json.JSONDecodeError, TypeError):
-            continue
+        if isinstance(item, ToolCallOutputItem):
+            try:
+                parsed = json.loads(item.output)
+                if "sources" in parsed:
+                    search_count += 1
+                    for s in parsed["sources"]:
+                        if s["url"] not in {x["url"] for x in sources}:
+                            sources.append(s)
+            except (json.JSONDecodeError, AttributeError):
+                pass
 
-        if "chunks" not in parsed:
-            continue
+    # ── Display assistant response ─────────────────────────────────────────────
+    st.markdown(f'<div class="assistant-bubble">{answer}</div>', unsafe_allow_html=True)
+    if sources:
+        cols = st.columns(min(len(sources), 4))
+        for i, src in enumerate(sources[:4]):
+            with cols[i % 4]:
+                st.markdown(f'<span class="source-tag">🔗 {src["label"][:28]}</span>',
+                            unsafe_allow_html=True)
 
-        # Update running max_score
-        ms = parsed.get("max_score", 0.0)
-        if retrieval_meta["max_score"] is None or ms > retrieval_meta["max_score"]:
-            retrieval_meta["max_score"] = ms
+    # ── Persist to session ─────────────────────────────────────────────────────
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": answer,
+        "sources": sources,
+    })
 
-        retrieval_meta["num_chunks"] += len(parsed.get("chunks", []))
-
-        for src in parsed.get("sources", []):
-            if src["url"] not in seen_urls:
-                seen_urls.add(src["url"])
-                retrieval_meta["sources"].append(
-                    {"label": src["label"], "url": src["url"]}
-                )
-
-    return result.final_output, retrieval_meta
-
-
-def chat_sync(agent, history: list[dict]) -> tuple[str, dict]:
-    """Run the async agent in a new event loop (safe for Streamlit threads)."""
-    return asyncio.run(run_agent(agent, history))
-
-
-# =============================================================================
-# Streamlit UI
-# =============================================================================
-
-def main():
-    st.set_page_config(
-        page_title="Gabelli RAG Chatbot",
-        page_icon="🎓",
-        layout="centered",
-    )
-
-    st.title("🎓 Gabelli School of Business — AI Assistant")
-    st.caption(
-        "Ask me anything about programs, courses, admissions, or requirements "
-        "at Fordham's Gabelli School of Business."
-    )
-
-    # ── Initialise the log DB once ────────────────────────────────────────────
-    try:
-        init_log_db(LOG_DB)
-    except Exception as exc:
-        st.warning(f"⚠️ Could not initialise query log: {exc}")
-
-    # ── Load resources ────────────────────────────────────────────────────────
-    try:
-        combined_embeddings, combined_meta, bm25 = load_knowledge_base()
-        agent = build_agent(combined_embeddings, combined_meta, bm25)
-    except FileNotFoundError as exc:
-        st.error(
-            f"**Knowledge base not found.**\n\n"
-            f"Please run `RAG_system_copy.ipynb` first to generate the required files, "
-            f"then update `OUTPUT_DIR` in this script.\n\n`{exc}`"
-        )
-        st.stop()
-
-    # ── Session state ─────────────────────────────────────────────────────────
-    if "messages" not in st.session_state:
-        st.session_state.messages = []   # list of {"role": str, "content": str}
-
-    if "session_id" not in st.session_state:
-        st.session_state.session_id = str(uuid.uuid4())
-
-    if "turn" not in st.session_state:
-        st.session_state.turn = 0
-
-    # ── Sidebar controls ──────────────────────────────────────────────────────
-    with st.sidebar:
-        st.header("Controls")
-        if st.button("🗑️ Clear conversation", use_container_width=True):
-            st.session_state.messages = []
-            st.session_state.session_id = str(uuid.uuid4())  # new session
-            st.session_state.turn = 0
-            st.rerun()
-
-        st.divider()
-        st.markdown(
-            "**Tip:** The assistant remembers the full conversation, so you can "
-            "ask follow-up questions naturally."
-        )
-        st.divider()
-        st.caption(f"Model: `gpt-4o-mini`")
-        st.caption(f"Retrieval: hybrid semantic + BM25")
-        st.caption(f"Session: `{st.session_state.session_id[:8]}…`")
-
-    # ── Render existing messages ──────────────────────────────────────────────
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-    # ── Chat input ────────────────────────────────────────────────────────────
-    if prompt := st.chat_input("Ask a question about Gabelli programs or courses…"):
-        # Show user message immediately
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        with st.chat_message("user"):
-            st.markdown(prompt)
-
-        # Build history for the agent (openai-agents format)
-        agent_history = [
-            {"role": m["role"], "content": m["content"]}
-            for m in st.session_state.messages
-        ]
-
-        # Run agent
-        retrieval_meta: dict = {}
-        with st.chat_message("assistant"):
-            with st.spinner("Thinking…"):
-                try:
-                    answer, retrieval_meta = chat_sync(agent, agent_history)
-                    if "__CLARIFICATION_NEEDED__:" in answer:
-                        answer = answer.replace("__CLARIFICATION_NEEDED__:", "").strip()
-                except Exception as exc:
-                    answer = f"⚠️ An error occurred: `{exc}`"
-
-            st.markdown(answer)
-
-        st.session_state.messages.append({"role": "assistant", "content": answer})
-
-        # ── Log the interaction ───────────────────────────────────────────────
-        st.session_state.turn += 1
-        try:
-            log_interaction(
-                db_path        = LOG_DB,
-                session_id     = st.session_state.session_id,
-                turn           = st.session_state.turn,
-                query          = prompt,
-                answer         = answer,
-                retrieval_meta = retrieval_meta,
-            )
-        except Exception as exc:
-            # Never let logging break the chat UI
-            st.warning(f"⚠️ Query logging failed: {exc}")
-
-
-if __name__ == "__main__":
-    main()
+    # Show clarification if agent triggered it
+    if st.session_state.pending_clarification:
+        st.info(f"🤔 **Clarification needed:** {st.session_state.pending_clarification}")
