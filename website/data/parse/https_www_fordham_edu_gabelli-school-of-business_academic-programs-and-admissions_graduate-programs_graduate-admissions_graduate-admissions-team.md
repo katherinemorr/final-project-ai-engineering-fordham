@@ -96,10 +96,10 @@ Our operations team supports every facet of the admissions function, ensuring th
 
 **Rashda Regalado***Senior Associate Director of Admissions Operations and Enrollment Systems*
 
-[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#daa8bfbdbbb6bbbeb59abcb5a8beb2bbb7f4bfbeaf)
+[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#50223537313c31343f10363f223438313d7e353425)
 
-**Alyssa Forbes***Assistant Director of Graduate Student Aid and Admissions Operations*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#2b4a4d4459494e581a196b4d44594f434a46054e4f5e)
+**Alyssa Forbes***Assistant Director of Graduate Student Aid and Admissions Operations*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#3c5d5a534e5e594f0d0e7c5a534e58545d5112595849)
 
-**Denia Washington***Executive Secretary*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#aecad9cfddc6c7c0c9dac1c0eec8c1dccac6cfc380cbcadb)
+**Denia Washington***Executive Secretary*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#8aeefdebf9e2e3e4edfee5e4caece5f8eee2ebe7a4efeeff)
 
-**Alfred Ward***Operations Assistant*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#5d3c2a3c2f396f6d1d3b322f39353c3073383928)
+**Alfred Ward***Operations Assistant*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#8decfaecffe9bfbdcdebe2ffe9e5ece0a3e8e9f8)
