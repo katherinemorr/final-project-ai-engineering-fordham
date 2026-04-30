@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-team/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-team/
 
 # Graduate Admissions Team
 
@@ -96,10 +96,10 @@ Our operations team supports every facet of the admissions function, ensuring th
 
 **Rashda Regalado***Senior Associate Director of Admissions Operations and Enrollment Systems*
 
-[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#e99b8c8e8885888d86a98f869b8d818884c78c8d9c)
+[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#daa8bfbdbbb6bbbeb59abcb5a8beb2bbb7f4bfbeaf)
 
-**Alyssa Forbes***Assistant Director of Graduate Student Aid and Admissions Operations*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#5c3d3a332e3e392f6d6e1c3a332e38343d3172393829)
+**Alyssa Forbes***Assistant Director of Graduate Student Aid and Admissions Operations*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#2b4a4d4459494e581a196b4d44594f434a46054e4f5e)
 
-**Denia Washington***Executive Secretary*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#187c6f796b7071767f6c7776587e776a7c707975367d7c6d)
+**Denia Washington***Executive Secretary*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#aecad9cfddc6c7c0c9dac1c0eec8c1dccac6cfc380cbcadb)
 
-**Alfred Ward***Operations Assistant*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#e18096809385d3d1a1878e938589808ccf848594)
+**Alfred Ward***Operations Assistant*[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#5d3c2a3c2f396f6d1d3b322f39353c3073383928)

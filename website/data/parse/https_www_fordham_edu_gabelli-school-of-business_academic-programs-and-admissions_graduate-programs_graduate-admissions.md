@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/
 
 # Welcome to Graduate Admissions!
 

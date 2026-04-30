@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-faqs/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-faqs/
 
 # Graduate Admissions FAQs
 
@@ -48,10 +48,10 @@ Still need assistance? **Contact admissions at****: 212-636-6200 ****or at:** **
 **When will my I-20 be completed?**- Once you submit all required materials to the Office of International Services (OIS), it can take up to three weeks for your I-20 to be completed.
 
 **Whom should I contact for health services/immunization issues?**- The Health Center can be reached at 212-636-7160 or via email at
-[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#177f72767b637f57717865737f767a39727362).
+[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#3c54595d5048547c5a534e58545d5112595849).
 
 **Do you offer housing to graduate students? How much does it cost?**- Yes, we do. Graduate Housing can be reached at
-[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#294e5b484d41465c5a40474e694f465b4d414844074c4d5c)or 646-773-1936. [Learn more information about pricing](https://www.fordham.edu/student-life/living-on-campus/living-on-campus-at-lincoln-center/graduate-housing/).- Note that most students live off campus in a variety of different neighborhoods in New York and the tri-state area. As a part of the pre-departure onboarding process, we host webinars about finding housing.
+[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#ccabbeada8a4a3b9bfa5a2ab8caaa3bea8a4ada1e2a9a8b9)or 646-773-1936. [Learn more information about pricing](https://www.fordham.edu/student-life/living-on-campus/living-on-campus-at-lincoln-center/graduate-housing/).- Note that most students live off campus in a variety of different neighborhoods in New York and the tri-state area. As a part of the pre-departure onboarding process, we host webinars about finding housing.
 
 **I am a current student and would like to get a copy of my transcript. Whom can I contact?**- Visit
 [Fordham’s online transcript ordering website](https://www.fordham.edu/transcriptrequest). For more details, visit the[Office of Academic Records website](https://www.fordham.edu/about/leadership-and-administration/administrative-offices/enrollment-group/academic-records/official-transcript-online-ordering-faqs/).
@@ -74,7 +74,7 @@ Please note, both payments will be credited to the tuition bill at the start of 
 **What support do you have for veterans, active members of the military and their family members?**We have designed a section of our website specifically for veterans, active members of the military and their family members. Here you can learn about the Post-9/11 GI Bill (Chapter 33), the Yellow Ribbon Program, and read about veterans and active members for the military who have chosen to earn their degree at the Gabelli School of Business.
 
 __Visit the Gabelli School’s Veteran’s Page__- All academic questions regarding veterans can be directed to Andie Marais, Director of Military and Veteran Higher Education, Engagement, and Transition. She can be contacted at (718) 817-3843 or
-[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#b0d1ddd1c2d1d9c3f0d6dfc2d4d8d1dd9ed5d4c5). [Visit the Fordham University Veterans Center Webpage.](https://www.fordham.edu/veterans/)- Learn more about Fordham’s Veterans Integration to Academic Leadership (VITAL) program.
+[[email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#ed8c808c9f8c849ead8b829f89858c80c3888998). [Visit the Fordham University Veterans Center Webpage.](https://www.fordham.edu/veterans/)- Learn more about Fordham’s Veterans Integration to Academic Leadership (VITAL) program.
 
 - All academic questions regarding veterans can be directed to Andie Marais, Director of Military and Veteran Higher Education, Engagement, and Transition. She can be contacted at (718) 817-3843 or
 -

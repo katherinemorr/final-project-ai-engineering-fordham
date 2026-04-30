@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/academic-programs/ms-programs/artificial-intelligence-in-business/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/academic-programs/ms-programs/artificial-intelligence-in-business/
 
 # Master's (M.S.) in Artificial Intelligence in Business
 
@@ -42,7 +42,7 @@ From its four foundational courses in Artificial Intelligence, Machine Learning 
 ### Frequently Asked Questions
 
 -
-Artificial Intelligence and machine learning are related concepts but they are different. AI usually refers to a broader concept that includes but is not limited to machine learning. It also includes areas of natural language processing, robotics, and rule-based expert systems. Machine learning is a subcategory of AI that focuses on building models that learn from historical data. It is a primary approach to achieve AI.
+Artificial Intelligence (AI) is a broad field that includes many approaches to building intelligent systems. It includes but is not limited to machine learning. However, machine learning is a core method. Today, one of the most important and rapidly growing areas within AI is Generative AI (GenAI), which focuses on models that can generate text, images, code, and other content. GenAI is largely powered by large language models (LLMs) and advanced machine learning techniques.
 
 -
 We believe that AI will enhance all aspects of business and offer a variety of tracks including finance, consulting, and technology. Example of the types of jobs this degree can prepare you for include: AI strategist, AI integration specialist, Generative AI specialist, AI content manager, financial analyst (AI), financial engineer (AI), AI algorithm trader, AI architect, AI engineer, AI data scientist, machine learning engineer, (AI-driven) business analyst, business intelligence engineer, and AI-product manager, among others.

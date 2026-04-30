@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-events--options-to-connect-/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-events--options-to-connect-/
 
 # Graduate Admissions Events & Options to Connect
 

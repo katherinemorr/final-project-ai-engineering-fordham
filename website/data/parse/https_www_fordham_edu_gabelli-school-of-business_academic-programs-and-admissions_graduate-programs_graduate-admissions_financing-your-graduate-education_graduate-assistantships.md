@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/graduate-assistantships/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/graduate-assistantships/
 
 # Graduate Assistantships
 
@@ -32,19 +32,25 @@ individual or groups of students - Holding office hours to review student or cou
 
 
 -
-Graduate assistantships are highly selective and students must meet the following criteria:
+**Graduate assistantships are highly selective, and students must meet the following enrollment requirements to be eligible.****Fall and Spring Terms**Students must be registered for the following minimum credit loads to hold a graduate assistantship:
 
-**Fall/Spring Term(s)**Students must be registered in
+-
+**9 or more credits**→ Eligible for**up to 20 hours per week** -
+**6 or more credits**→ Eligible for**up to 10 hours per week** -
+**1.5 or more credits**→ Eligible for**up to 5 hours per week**
 
-**at least 6 credits**to hold a**maximum of 10 graduate assistantship hours**.Students must be registered in
+Students approved for a graduate assistant position prior to the end of the add/drop period will have their accounts audited after the add/drop period to ensure they remain registered for the required number of credits.
 
-**at least 9 credits**to hold a**maximum of 20 graduate assistantship hours**.Students registered in
+**Summer or Final Term**Students who are attending classes during the summer or who are in their final term of study must be registered for the following minimum credit loads:
 
-**5 or less credits will not be able to attain a graduate assistant**position.*unless it is the student’s final term*Students who were approved for a graduate assistant position prior to the end of the add/drop period will have their account audited after the add/drop period to ensure that they were registered in the correct number of credits.
+-
+**6 or more credits**→ Eligible for**up to 20 hours** -
+**3 or more credits**→ Eligible for**up to 10 hours** -
+**1.5 or more credits**→ Eligible for**up to 5 hours**
 
-**Summer or Final Term(s)**Students who are attending class during the summer or who are in their final term of study must be enrolled in a
+Students enrolled in
 
-**minimum of 3 credits**to be eligible for a**10-hour**graduate assistantship or a**minimum of 6 credits**to be eligible for a 20-hour graduate assistantship.
+**3 credits during their final term**may hold a**10-hour graduate assistantship**, provided it is their final term of study. -
 
 ### How it works
 
@@ -61,7 +67,7 @@ Graduate assistantships are only posted for the current term, and it is up to yo
 NOTE: Students SHOULD NOT begin working until they are sent an email from
 
 confirming they are approved to work and that their funds have been posted. Students will**[email protected]****NOT BE PAID for work done before receiving the approval email**. -
-**Term****Application Open****Application Closed****Last day to report missing payment**Fall July 31, 2024 September 23, 2024 November 15, 2024 Spring December 12, 2024 January 31, 2025 March 15, 2025 Summer April 17, 2025 May 30, 2025 July 1,2025 -
+**Term****Application Open****Application Closed****Last day to report missing payment**Fall 2025 July 31, 2025 September 19, 2025 October 24, 2025 Spring 2026 November 19, 2025 January 30, 2026 March 6, 2026 Summer 2026 April 24, 2026 June 5, 2026 July 10, 2026 -
 Eligible students hired for either an academic or administrative graduate assistantship will be compensated entirely through tuition remission posted within
 
 **5 business days of receiving the graduate assistantship approval form**.

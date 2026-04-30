@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-requirements/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-requirements/
 
 # Graduate Admissions Requirements
 
@@ -15,7 +15,7 @@ All M.B.A. and Specialized Master’s Degrees require the following items to be 
 
 **Online Application****Application Fee of $140.00**(unless it has been waived –[learn more here](https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-deadlines-/))**Official College/University Academic Transcripts**(you can start your application with an unofficial or in-progress transcript, but will not be admitted without an official transcript)**Current Résumé****Letter of Recommendation for M.B.A. Programs (REQUIRED)**– M.B.A. applicants are required to submit (1) professional letter of recommendation.**Letter of Recommendation for Specialized Master’s Programs (OPTIONAL)**– You can submit an academic or professional letter of recommendation if you are applying to a Specialized Master’s Degree, but it is optional.**Standardized test scores (OPTIONAL)**– GRE and/or GMAT scores are not required, but candidates can submit them or other supporting evidence to enhance their application – see details below.**Essay**– Requirements vary by program. At minimum, one essay is required; some programs may also request additional essays. See program-specific details below.**Student Visa**– International applicants who are not currently in the U.S. and will need a student visa, must apply no later than our[Round 3 deadline date](https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/graduate-admissions-deadlines-/)**English Language Proficiency Test Scores**– International applicants
 
-**Sign up for an Admission Counseling Session**** **with a member of the Admissions Team, email [ [email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#adccc9c0c4dedec4c2c3decacfedcbc2dfc9c5ccc083c8c9d8) or call
+**Sign up for an Admission Counseling Session**** **with a member of the Admissions Team, email [ [email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#7110151c180202181e1f02161331171e031519101c5f141504) or call
 
 **1+ 212-636-6200**.
 

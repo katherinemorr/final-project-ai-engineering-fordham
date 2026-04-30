@@ -1,4 +1,4 @@
-https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/
+SOURCE_URL: https://www.fordham.edu/gabelli-school-of-business/academic-programs-and-admissions/graduate-programs/graduate-admissions/financing-your-graduate-education/
 
 # Financing Your Graduate Education
 
@@ -21,7 +21,7 @@ Tuition and fees are set each year by Fordham University. To view current rates,
 
 email:
 
-[or call: 1+212-636-6200.](https://www.fordham.edu/cdn-cgi/l/email-protection#3e5f5a53574d4d5751504d595c7e58514c5a565f53105b5a4b)
+[or call: 1+212-636-6200.](https://www.fordham.edu/cdn-cgi/l/email-protection#3a5b5e57534949535554495d587a5c55485e525b57145f5e4f)
 
 **[email protected]**### Ways to Finance Your Education
 
@@ -39,6 +39,6 @@ We strongly recommend that you familiarize yourself with the ways in which to fi
 
 Ben Kaufman completed an undergraduate degree in economics and had worked for a number of years in the digital marketing space before applying to the Gabelli School’s Full-time M.B.A. program. Once admitted, he was fortunate enough to receive a **Dean’s Premier Scholarship** and was deeply grateful for the financial support it provided. “It helped to reduce my cost of living expenses and earning a graduate degree, as did the income I received from being a graduate assistant.” Kaufman was a research GA assigned to Professor Hooman Estelami, Ph.D., and developed a relationship with him that extended well beyond his time at the Gabelli School. “While earning my degree, I helped edit his books and took on general responsibilities to support his research,” Kaufman noted. “Once I graduated, we remained in touch, and he has been incredibly supportive in helping me to address challenges as they arose in my career. He also helped me to explore my options and offered guidance as I was searching for my current role.” The mentoring Kaufman received, combined with the opportunity to lower the cost of earning his M.B.A., illustrate the deep commitment the Gabelli School has in providing an outstanding, affordable graduate education.
 
-If you are a prospective or current graduate student and have questions after exploring the pages in this section, please contact Office of Graduate Admissions at [ [email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#a1c0c5ccc8d2d2c8cecfd2c6c3e1c7ced3c5c9c0cc8fc4c5d4).
+If you are a prospective or current graduate student and have questions after exploring the pages in this section, please contact Office of Graduate Admissions at [ [email protected]](https://www.fordham.edu/cdn-cgi/l/email-protection#0667626b6f75756f696875616446606974626e676b28636273).
 
 If you are a prospective undergraduate student, please visit Fordham University’s [ undergraduate financial aid page](https://www.fordham.edu/info/20069/undergraduate_financial_aid) instead.
